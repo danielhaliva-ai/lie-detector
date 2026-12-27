@@ -11,7 +11,7 @@
 :root{
   color-scheme:dark;
   --room:#0f1c1c; --panel:#182a29; --edge:#2b4341; --ink:#ecebdf; --dim:#a3b5b0;
-  --paper:#e8e0c6; --lamp:#ffd98a; --truth:#35c26b; --lie:#ee4433;
+  --paper:#e8e0c6; --lamp:#ffd98a; --truth:#35c26b; --lie:#ee4433; --mid:#e8b93e;
   --display:Karantina,"Arial Narrow",Arial,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
@@ -27,6 +27,8 @@ h1{font:700 38px/1 var(--display);margin:0}
 #status{color:var(--dim);font-size:15px}
 #status::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;background:#5d6f6b}
 #status.on::before{background:var(--truth)} #status.warn::before{background:var(--lie)}
+#honest{background:#24382f;border:1px solid #3c5a4a;border-radius:14px;padding:10px 14px;font-size:15px}
+#honest strong{color:var(--lamp)}
 
 /* מצלמה */
 #stage{position:relative;height:41svh;min-height:264px;border-radius:18px;overflow:hidden;background:#081110;isolation:isolate}
@@ -35,6 +37,7 @@ h1{font:700 38px/1 var(--display);margin:0}
 #stage::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px #000b;transition:box-shadow .5s}
 #stage.truth::after{box-shadow:inset 0 0 110px 12px #35c26bb0}
 #stage.lie::after{box-shadow:inset 0 0 110px 12px #ee4433b8}
+#stage.mid::after{box-shadow:inset 0 0 110px 12px #e8b93eb0}
 #stage.scan #beam{display:block}
 #beam{display:none;position:absolute;inset-inline:0;height:26%;top:0;background:linear-gradient(#ffd98a00,#ffd98a38);border-bottom:2px solid var(--lamp);animation:beam 1.25s ease-in-out infinite alternate}
 @keyframes beam{from{transform:translateY(-60%)}to{transform:translateY(300%)}}
@@ -61,12 +64,12 @@ h1{font:700 38px/1 var(--display);margin:0}
 
 /* חותמת התוצאה */
 #verdict{position:absolute;inset:0;z-index:4;display:grid;place-content:center;justify-items:center;gap:8px;background:#081110a8;text-align:center;padding:12px}
-#stamp{--c:var(--truth);color:var(--c);border:7px solid var(--c);border-radius:14px;padding:4px 30px 8px;background:#081110d0;transform:rotate(-7deg);animation:slam .5s cubic-bezier(.2,1.5,.4,1)}
-.lie #stamp{--c:var(--lie)}
-#word{display:block;font:700 72px/1.05 var(--display)}
-#conf{display:block;font-weight:800;font-size:20px}
-#why{font-weight:600;margin-top:12px}
-#verdict small{color:#c5d1cd;font-size:14px}
+#stamp{--c:var(--truth);color:var(--c);border:7px solid var(--c);border-radius:14px;padding:4px 26px 8px;background:#081110d0;transform:rotate(-7deg);animation:slam .5s cubic-bezier(.2,1.5,.4,1);max-width:94%}
+.lie #stamp{--c:var(--lie)} .mid #stamp{--c:var(--mid)}
+#word{display:block;font:700 54px/1.05 var(--display)}
+#conf{display:block;font-weight:800;font-size:19px}
+#why{font-weight:600;margin-top:12px;max-width:520px}
+#verdict small{color:#c5d1cd;font-size:14px;max-width:520px}
 #close{background:var(--ink);color:#13211f;border:0;border-radius:999px;min-height:44px;padding:0 24px;font-weight:800}
 @keyframes slam{from{transform:rotate(-24deg) scale(3.2);opacity:0}60%{transform:rotate(-5deg) scale(.93);opacity:1}}
 .thud{animation:thud .3s .2s}
@@ -77,8 +80,27 @@ h1{font:700 38px/1 var(--display);margin:0}
 #q{flex:1;background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:0 14px;height:48px;font-size:17px;font-weight:600}
 #dice{background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:0 14px;white-space:nowrap;font-weight:600}
 
+/* כיול ותוצאה */
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:16px}
+.card h2{margin:0 0 6px;font:700 30px/1.1 var(--display)}
+.card p{margin:6px 0;color:#d7e0db}
+#wizStep{color:var(--lamp);font-weight:800}
+#wizBtns{display:flex;gap:10px;margin-top:14px}
+#wizBtns button{flex:1;min-height:54px;border:0;border-radius:14px;font-weight:800;font-size:17px}
+#wizGo{background:var(--lamp);color:#20190a}
+#wizCancel{background:#2c4745;color:var(--ink);flex:0 0 110px!important}
+#result h2{font-size:34px}
+#resProb{font-size:19px;font-weight:800;color:var(--lamp)}
+#sigWrap{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid var(--edge);padding:8px 6px;text-align:right;vertical-align:top}
+th{color:var(--dim);font-weight:700;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.used{color:var(--truth);font-weight:700}.notused{color:var(--dim)}
+.note{color:var(--dim);font-size:14px}
+
 /* נייר הפוליגרף */
-#paper{display:block;width:100%;height:160px;border-radius:6px;background:var(--paper);box-shadow:0 8px 24px #0007}
+#paper{display:block;width:100%;height:190px;border-radius:6px;background:var(--paper);box-shadow:0 8px 24px #0007}
 
 /* מד ומדדים */
 #meters{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border-radius:16px;padding:14px}
@@ -87,7 +109,7 @@ h1{font:700 38px/1 var(--display);margin:0}
 #needle{transform-origin:60px 60px;transform:rotate(-80deg)}
 #total{font:700 40px/.9 var(--display)}
 #dial span{display:block;color:var(--dim);font-size:14px}
-#chan{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+#chan{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 #chan li{display:grid;grid-template-columns:auto 1fr;font-size:15px}
 #chan b{text-align:left;font-weight:600;color:var(--dim);font-variant-numeric:tabular-nums}
 #chan i{grid-column:1/-1;height:7px;border-radius:9px;background:#0b1615;overflow:hidden;margin-top:3px}
@@ -104,14 +126,14 @@ footer{color:var(--dim);font-size:14px;padding:2px 0 20px}
 footer strong{color:var(--ink)}
 
 @media(min-width:860px){
-  main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto auto;gap:14px 20px;padding:0 24px}
-  header,footer{grid-column:1/-1}
+  main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr auto auto;gap:14px 20px;padding:0 24px}
+  header,footer,#honest,#wizard,#result{grid-column:1/-1}
   h1{font-size:50px}
-  #stage{grid-column:1;grid-row:2/6;height:min(72vh,660px)}
+  #stage{grid-column:1;grid-row:4/8;height:min(72vh,660px)}
   #ask,#paper,#meters,#keys{grid-column:2}
-  #paper{height:210px}
+  #paper{height:230px}
   #keys{position:static;margin:0;padding:0 0 6px;align-self:end}
-  #word{font-size:130px}
+  #word{font-size:92px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -119,6 +141,7 @@ footer strong{color:var(--ink)}
 <body>
 <main>
   <header><h1>מכונת אמת</h1><span id="status" role="status">כבוי</span></header>
+  <div id="honest"><strong>חשוב לדעת:</strong> אין בעולם מכונה שיודעת בוודאות אם אדם משקר — גם פוליגרף אמיתי מודד מתח ועוררות בגוף, לא שקר. כאן מודדים שינויים אמיתיים (דופק מהמצלמה, קול, פנים) מול הכיול האישי שלכם, ומקבלים הערכה מוגבלת עם פירוק שקוף. זו לא הוכחה.</div>
 
   <section id="stage" aria-label="מצלמה">
     <div id="view"><video id="cam" playsinline muted autoplay></video><canvas id="mesh"></canvas></div>
@@ -127,8 +150,8 @@ footer strong{color:var(--ink)}
     <div id="bar"></div>
     <div id="verdict" role="alert" hidden>
       <div id="stamp"><span id="word"></span><span id="conf"></span></div>
-      <div id="why"></div><small>לבידור בלבד, לא קביעה אמיתית</small>
-      <button id="close">לשאלה הבאה</button>
+      <div id="why"></div><small>הערכת מתח מוגבלת בלבד — לא הוכחה שמישהו שיקר או אמר אמת. אדם לחוץ יכול להיראות "משקר", ואדם רגוע יכול לשקר בלי סימן.</small>
+      <button id="close">ראה את פירוק האותות</button>
     </div>
     <button id="lamp">
       <svg viewBox="0 0 300 330" aria-hidden="true">
@@ -142,30 +165,48 @@ footer strong{color:var(--ink)}
           <path d="M126 68C102 78 88 98 86 122H78C80 98 98 78 126 68Z" fill="#5a8c85"/>
         </g>
       </svg>
-      <span id="lampText"><b id="lampTitle">משכו בחוט כדי להתחיל</b><span id="lampSub">נבקש גישה למצלמה הקדמית</span></span>
+      <span id="lampText"><b id="lampTitle">משכו בחוט כדי להתחיל</b><span id="lampSub">נבקש גישה למצלמה ולמיקרופון. הכול נשאר במכשיר שלכם</span></span>
     </button>
+  </section>
+
+  <section id="wizard" class="card" hidden aria-live="polite">
+    <div id="wizStep"></div>
+    <h2 id="wizTitle"></h2>
+    <p id="wizText"></p>
+    <div id="wizBtns"><button id="wizCancel">ביטול</button><button id="wizGo">התחל</button></div>
+  </section>
+
+  <section id="result" class="card" hidden>
+    <h2 id="resTitle"></h2>
+    <div id="resProb"></div>
+    <p id="resNote"></p>
+    <div id="sigWrap"><table>
+      <thead><tr><th>אות</th><th>נמדד</th><th>שינוי מול בסיס</th><th>בציון?</th></tr></thead>
+      <tbody id="sigBody"></tbody>
+    </table></div>
+    <p class="note">אות שנפסל בגלל איכות נמוכה לא נכנס לציון — אנחנו לא ממציאים מספרים. הציון משווה אתכם לעצמכם בכיול, לא לאנשים אחרים.</p>
   </section>
 
   <div id="ask">
     <input id="q" aria-label="השאלה לנחקר" maxlength="90" autocomplete="off">
     <button id="dice">החלף</button>
   </div>
-  <canvas id="paper" role="img" aria-label="גרף פוליגרף חי"></canvas>
+  <canvas id="paper" role="img" aria-label="גרף אותות חי"></canvas>
   <section id="meters">
     <div id="dial">
       <svg viewBox="0 0 120 68" aria-hidden="true" fill="none" stroke-width="9">
         <path d="M12 60A48 48 0 0 1 45 14.4" stroke="#35c26b"/><path d="M48 13.5A48 48 0 0 1 81 16.8" stroke="#ffd98a"/><path d="M84 18.4A48 48 0 0 1 108 60" stroke="#ee4433"/>
         <g id="needle"><path d="M60 60V20" stroke="#ecebdf" stroke-width="3" stroke-linecap="round"/></g><circle cx="60" cy="60" r="6" fill="#ecebdf"/>
       </svg>
-      <div id="total">0</div><span>מדד מתח</span>
+      <div id="total">0</div><span>מדד שינוי/מתח</span>
     </div>
     <ul id="chan"></ul>
   </section>
   <div id="keys">
-    <button id="cal" disabled>כייל קו בסיס</button>
-    <button id="scan" disabled>התחל סריקה / שאל שאלה</button>
+    <button id="cal" disabled>כיול אישי (מומלץ)</button>
+    <button id="scan" disabled>התחל סריקה · 10 שניות</button>
   </div>
-  <footer><strong>לבידור בלבד.</strong> זו אינה מכונת פוליגרף מדעית. תזוזות פנים אינן מעידות על שקר, ואין להסתמך על התוצאה בשום החלטה. הווידאו מעובד במכשיר שלכם ואינו נשלח או נשמר.</footer>
+  <footer><strong>פרטיות:</strong> הווידאו והקול מעובדים רק במכשיר שלכם, לא נשלחים לשום שרת ולא נשמרים. <strong>אמת מדעית:</strong> מתח אינו שקר. אל תשתמשו בתוצאה כדי להאשים אדם או לקבל החלטה חשובה — היא מתאימה למשחק ולסקרנות, עם הערכה מוגבלת בלבד.</footer>
 </main>
 
 <script>
@@ -174,19 +215,21 @@ const $ = id => document.getElementById(id);
 const VER = '@mediapipe/face_mesh@0.4.1633559619/';
 const CDNS = ['https://cdn.jsdelivr.net/npm/' + VER, 'https://unpkg.com/' + VER];
 
-/* ===== כוונונים: כאן משנים את רגישות המשחק ===== */
-const SCAN_SEC = 5, CAL_SEC = 3;
-const LIE_FROM = 34;                       // ציון שממנו התוצאה היא "שקר". גבוה יותר = סלחני יותר
-const CH = [                               // weight = משקל, peak = כמה הערוץ יכול להקפיץ לבדו
-  {id:'blink', name:'מצמוצים',      weight:.25, peak:.9, ink:'#1d3f7a'},
-  {id:'brow',  name:'גבות',         weight:.25, peak:1,  ink:'#2d6a4f'},
-  {id:'lips',  name:'שפתיים',       weight:.2,  peak:.6, ink:'#6b3f86'},
-  {id:'gaze',  name:'מיקוד המבט',   weight:.3,  peak:1,  ink:'#7a4a16'}
+/* ===== כוונונים ===== */
+const SCAN_SEC = 10;                       // חלון ארוך כי דופק מהמצלמה (rPPG) צריך ~10 שניות
+const CH = [
+  {id:'blink', name:'מצמוצים',      weight:.11, peak:.8, ink:'#1d3f7a'},
+  {id:'brow',  name:'גבות',         weight:.10, peak:.9, ink:'#2d6a4f'},
+  {id:'lips',  name:'שפתיים',       weight:.06, peak:.6, ink:'#6b3f86'},
+  {id:'gaze',  name:'מיקוד המבט',   weight:.06, peak:.9, ink:'#7a4a16'},
+  {id:'head',  name:'תנועת ראש',    weight:.07, peak:.8, ink:'#0f6a6a'},
+  {id:'pulse', name:'דופק מהמצלמה', weight:.30, peak:1,  ink:'#c2281a'},
+  {id:'voice', name:'קול',          weight:.30, peak:1,  ink:'#8a5a00'}
 ];
-// לכל מדד: full = סטייה שנחשבת 100%, dead = סטייה זעירה שמתעלמים ממנה
 const FEAT = {
   brow:{full:.055,dead:.010}, wide:{full:.11,dead:.022}, open:{full:.22,dead:.03},
-  gx:{full:.15,dead:.03}, gy:{full:.10,dead:.025}
+  gx:{full:.15,dead:.03}, gy:{full:.10,dead:.025},
+  hyaw:{full:.20,dead:.045}, hpitch:{full:.16,dead:.04}
 };
 const QUESTIONS = ['אכלת את השוקולד האחרון?','באמת כבר היית בדרך?','אהבת את המתנה האחרונה?',
   'קראת פעם את תנאי השימוש?','עשית את עצמך ישן?','שטפת כלים השבוע?',
@@ -195,14 +238,19 @@ const QUESTIONS = ['אכלת את השוקולד האחרון?','באמת כבר
 
 /* ===== מצב ===== */
 let landmarks = null, lastFace = 0, lastT = 0, running = false, stream = null, engine = null, base = CDNS[0];
-let baseline = null, calibrated = false, earOpen = 0, closed = false, blinks = [], calBlinks = 0;
-let score = {blink:0,brow:0,lips:0,gaze:0}, total = 0;
-let job = null;                            // {type:'cal'|'scan', start, rows, seen, frames}
+let baseline = null, calibrated = false, earOpen = 0, closed = false, blinks = [], blinkEvents = [], calBlinks = 0;
+let score = {blink:0,brow:0,lips:0,gaze:0,head:0,pulse:0,voice:0}, total = 0;
+let job = null;          // {type:'scan'|'cal', step, start, end, rows, seen, frames, voice:[]}
+let calib = null;        // {quiet, truth:[], lie, truthAvg, pulseOk, voiceOk}
+let wiz = null;          // מצב אשף הכיול
 const tape = [], marks = [];
 const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
 const avg = a => a.reduce((s,x) => s+x, 0) / (a.length || 1);
+const median = a => { if (!a.length) return null; const s=[...a].sort((x,y)=>x-y); return s[Math.floor(s.length/2)]; };
+const fmt = (v,d=0) => v == null || !isFinite(v) ? '--' : v.toFixed(d);
+const signed = (v,d=0,unit='') => v == null || !isFinite(v) ? '--' : (v>0?'+':'') + v.toFixed(d) + unit;
 
-$('chan').innerHTML = CH.map(c => `<li>${c.name}<b id="n-${c.id}">0%</b><i id="b-${c.id}"></i></li>`).join('');
+$('chan').innerHTML = CH.map(c => `<li>${c.name}<b id="n-${c.id}">--</b><i id="b-${c.id}"></i></li>`).join('');
 let qi = Math.floor(Math.random() * QUESTIONS.length);
 $('q').value = QUESTIONS[qi];
 const nextQ = () => { qi = (qi + 1) % QUESTIONS.length; $('q').value = QUESTIONS[qi]; };
@@ -211,6 +259,155 @@ $('q').onkeydown = e => { if (e.key === 'Enter') $('q').blur(); };
 
 function status(text, cls = '') { if ($('status').textContent !== text) $('status').textContent = text; $('status').className = cls; }
 function prompt_(text, count = '') { $('prompt').hidden = !text; $('ptext').textContent = text || ''; $('count').textContent = count; }
+
+/* ===== דופק מהמצלמה (rPPG) =====
+   דוגמים את הערוץ הירוק מאזור המצח. הדם בולע אור ירוק, אז בהירות העור
+   עולה ויורדת קצת עם כל פעימת לב. מחפשים תדר 45-140 פעימות/דקה. */
+const rppg = [];                       // {t, g, motion, bright}
+let lastRppg = 0, prevNose = null, livePulse = {bpm:null, quality:0, valid:false}, lastPulseCalc = 0;
+const roiCanvas = document.createElement('canvas'); roiCanvas.width = 32; roiCanvas.height = 24;
+const roiCtx = roiCanvas.getContext('2d', {willReadFrequently:true});
+
+function sampleForehead(p, now) {
+  if (now - lastRppg < 33) return;     // ~30 דגימות/שנייה
+  lastRppg = now;
+  const v = $('cam'), W = v.videoWidth, H = v.videoHeight;
+  if (!W || !p[10] || !p[151] || !p[234] || !p[454]) return;
+  const cx = (p[10].x + p[151].x) / 2 * W, cy = (p[10].y * .35 + p[151].y * .65) * H;
+  const faceW = Math.abs(p[454].x - p[234].x) * W;
+  const w = Math.max(12, faceW * .38), h = Math.max(8, faceW * .22);
+  const x = clamp(cx - w/2, 0, W - w), y = clamp(cy - h/2, 0, H - h);
+  try {
+    roiCtx.drawImage(v, x, y, w, h, 0, 0, 32, 24);
+    const d = roiCtx.getImageData(0, 0, 32, 24).data;
+    let g = 0, r = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i+1]; b += d[i+2]; n++; }
+    const nose = p[1] ? {x:p[1].x, y:p[1].y} : null;
+    let motion = 0;
+    if (nose && prevNose) motion = Math.hypot(nose.x - prevNose.x, nose.y - prevNose.y);
+    if (nose) prevNose = nose;
+    rppg.push({t:now, g:g/n, bright:(r+g+b)/(3*n), motion});
+    while (rppg.length && now - rppg[0].t > 35000) rppg.shift();
+  } catch (e) { /* קנבס חסום — פשוט לא דוגמים */ }
+}
+
+/* הערכת דופק מחלון דגימות. מחזיר valid=false אם האיכות נמוכה — לא ממציאים BPM. */
+function estimatePulse(samples, t0, t1) {
+  const s = samples.filter(x => x.t >= t0 && x.t <= t1);
+  const dur = s.length > 1 ? (s[s.length-1].t - s[0].t) / 1000 : 0;
+  const bad = reason => ({bpm:null, quality:0, valid:false, reason, dur, n:s.length});
+  if (s.length < 90 || dur < 5) return bad('חלון קצר מדי');
+  const bright = avg(s.map(x => x.bright));
+  if (bright < 25) return bad('חשוך מדי');
+  if (bright > 245) return bad('בהיר מדי / חשיפת יתר');
+  // דגימה מחדש לרשת אחידה 30Hz (אינטרפולציה ליניארית)
+  const fs = 30, N = Math.floor(dur * fs), sig = new Float64Array(N);
+  let j = 0;
+  for (let i = 0; i < N; i++) {
+    const t = s[0].t + i * 1000 / fs;
+    while (j < s.length - 2 && s[j+1].t < t) j++;
+    const a = s[j], b = s[j+1], f = b.t > a.t ? clamp((t - a.t) / (b.t - a.t)) : 0;
+    sig[i] = a.g + (b.g - a.g) * f;
+  }
+  // detrend ליניארי + חלון Hann
+  const mt = (N - 1) / 2, mv = avg([...sig]);
+  let num = 0, den = 0;
+  for (let i = 0; i < N; i++) { num += (i - mt) * (sig[i] - mv); den += (i - mt) ** 2; }
+  const slope = den ? num / den : 0;
+  for (let i = 0; i < N; i++) sig[i] = (sig[i] - mv - slope * (i - mt)) * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)));
+  const sd = Math.sqrt(avg([...sig].map(x => x * x)));
+  if (sd < 0.02) return bad('אין שינוי באות (אולי תמונה קפואה)');
+  // DFT ישיר בתחום הדופק האנושי 0.75-2.33Hz = 45-140 BPM
+  let bestF = 0, bestP = -1; const powers = [];
+  for (let f = 0.75; f <= 2.334; f += 0.01) {
+    let re = 0, im = 0; const w = 2 * Math.PI * f / fs;
+    for (let i = 0; i < N; i++) { re += sig[i] * Math.cos(w * i); im -= sig[i] * Math.sin(w * i); }
+    const p = re * re + im * im; powers.push(p);
+    if (p > bestP) { bestP = p; bestF = f; }
+  }
+  const medP = median(powers) || 1e-9;
+  const snr = bestP / medP;
+  const motionAvg = avg(s.map(x => x.motion));
+  const snrScore = clamp((Math.log10(Math.max(snr, 1)) - 0.35) / 1.1);
+  const motionScore = clamp(1 - motionAvg / 0.006);
+  const durScore = clamp(dur / 10);
+  if (motionAvg > 0.008) return {bpm:null, quality:0.2, valid:false, reason:'תנועה רבה מדי', dur, n:s.length, snr};
+  const quality = 0.55 * snrScore + 0.25 * motionScore + 0.20 * durScore;
+  const bpm = Math.round(bestF * 60);
+  if (quality < 0.42 || snr < 4) return {bpm:null, quality, valid:false, reason:'איכות אות נמוכה (תנועה/אור)', dur, n:s.length, snr};
+  return {bpm, quality, valid:true, reason:'', dur, n:s.length, snr};
+}
+
+/* ===== קול מהמיקרופון ===== */
+let audio = {ok:false, denied:false, ctx:null, analyser:null, buf:null, level:0, pitch:null};
+let lastVoiceSample = 0, liveVoice = {rms:0, pitch:null};
+function pitchAutocorr(buf, sampleRate) {
+  // גובה צליל באוטוקורלציה, תחום קול אנושי 70-400Hz
+  const N = buf.length;
+  let rms = 0; for (let i = 0; i < N; i++) rms += buf[i] * buf[i];
+  rms = Math.sqrt(rms / N);
+  if (rms < 0.012) return {rms, pitch:null, clarity:0};
+  const minLag = Math.floor(sampleRate / 400), maxLag = Math.min(Math.floor(sampleRate / 70), N - 2);
+  let bestLag = -1, best = 0;
+  const corr = new Float64Array(maxLag + 1);
+  for (let lag = minLag; lag <= maxLag; lag++) {
+    let s = 0; for (let i = 0; i < N - lag; i++) s += buf[i] * buf[i + lag];
+    corr[lag] = s / (N - lag);
+    if (corr[lag] > best) { best = corr[lag]; bestLag = lag; }
+  }
+  const clarity = rms > 0 ? best / (rms * rms) : 0;
+  if (bestLag < 0 || clarity < 0.45) return {rms, pitch:null, clarity};
+  // מניעת שגיאת אוקטבה: בוחרים את הפסגה הראשונה שקרובה למקסימום, לא את הכפולה שלה
+  for (let lag = minLag + 1; lag < bestLag; lag++) {
+    if (corr[lag] >= best * 0.92 && corr[lag] >= corr[lag-1] && corr[lag] >= corr[lag+1]) { bestLag = lag; best = corr[lag]; break; }
+  }
+  // אינטרפולציה פרבולית לדיוק
+  const a = corr[bestLag-1] || best, b = best, c = corr[bestLag+1] || best;
+  const shift = (a - c) / (2 * (a - 2*b + c) || 1);
+  return {rms, pitch: sampleRate / (bestLag + shift), clarity};
+}
+function sampleVoice(now) {
+  if (!audio.ok || now - lastVoiceSample < 60) return;
+  lastVoiceSample = now;
+  audio.analyser.getFloatTimeDomainData(audio.buf);
+  const r = pitchAutocorr(audio.buf, audio.ctx.sampleRate);
+  liveVoice = r; audio.level = r.rms; audio.pitch = r.pitch;
+  if (job) job.voice.push({t:now, rms:r.rms, pitch:r.pitch});
+  score.voice += ((r.rms > 0.02 ? clamp(r.rms * 6) * 100 : 0) - score.voice) * 0.25;
+}
+function voiceMetrics(samples, startT) {
+  if (!samples || samples.length < 8) return {valid:false, reason:'אין דגימות קול'};
+  const sortedRms = samples.map(s => s.rms).sort((a,b) => a-b);
+  const noise = sortedRms[Math.floor(sortedRms.length * 0.15)] || 0.004;  // רצפת רעש, לא חציון (דיבור יכול להיות רוב החלון)
+  const thr = Math.max(0.018, noise * 2.2);
+  const voiced = samples.filter(s => s.rms > thr);
+  if (voiced.length < 5) return {valid:false, reason:'לא נשמע דיבור', voicedRatio:0};
+  const pitches = voiced.map(s => s.pitch).filter(p => p && p >= 60 && p <= 450);
+  const pitchMed = pitches.length >= 4 ? median(pitches) : null;
+  let pitchVar = null;
+  if (pitchMed && pitches.length >= 6) {
+    const logs = pitches.map(p => Math.log(p / pitchMed));
+    pitchVar = Math.sqrt(avg(logs.map(x => x * x))) * 100;   // % סטייה טיפוסית
+  }
+  const volDb = 20 * Math.log10(Math.max(avg(voiced.map(s => s.rms)), 1e-5));
+  const first = voiced[0].t, last = voiced[voiced.length-1].t;
+  const latency = Math.max(0, (first - startT) / 1000);
+  // הפסקות בתוך חלון הדיבור: רצפי שקט מעל 0.35 שניות
+  let pauses = 0, pauseSec = 0, gapStart = null;
+  for (const s of samples) {
+    if (s.t < first || s.t > last) continue;
+    if (s.rms <= thr) { if (gapStart == null) gapStart = s.t; }
+    else if (gapStart != null) {
+      const g = (s.t - gapStart) / 1000;
+      if (g >= 0.35) { pauses++; pauseSec += g; }
+      gapStart = null;
+    }
+  }
+  const speechWin = Math.max((last - first) / 1000, 0.1);
+  return {valid:!!pitchMed, reason:pitchMed ? '' : 'גובה צליל לא זוהה בבירור',
+    pitchMed, pitchVar, volDb, latency, pauses, pauseSec,
+    voicedRatio: clamp(voiced.length / samples.length), speechWin};
+}
 
 /* ===== הפעלה ===== */
 function loadScript(src) {
@@ -229,17 +426,41 @@ async function loadEngine() {
   }
   if (!window.FaceMesh) throw new Error('cdn');
   const f = new FaceMesh({locateFile: n => base + n});
-  f.setOptions({maxNumFaces:1, refineLandmarks:true, minDetectionConfidence:.5, minTrackingConfidence:.5}); // refine = 478 נקודות
+  f.setOptions({maxNumFaces:1, refineLandmarks:true, minDetectionConfidence:.5, minTrackingConfidence:.5});
   f.onResults(r => { landmarks = r.multiFaceLandmarks?.[0] || null; });
   await f.initialize();
   engine = f;
 }
-async function openCamera() {
+async function openCameraAndMic() {
   if (!navigator.mediaDevices?.getUserMedia) throw new Error('insecure');
-  stream = await navigator.mediaDevices.getUserMedia({audio:false, video:{facingMode:'user', width:{ideal:640}, height:{ideal:480}}});
+  const video = {facingMode:'user', width:{ideal:640}, height:{ideal:480}};
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video, audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:false}});
+  } catch (e1) {
+    // אולי המיקרופון סורב אבל המצלמה בסדר — מנסים מצלמה בלבד
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({video, audio:false});
+      audio.denied = true;
+    } catch (e2) { throw e2; }
+  }
   $('cam').srcObject = stream;
   await $('cam').play();
   stream.getVideoTracks()[0].onended = () => stop('המצלמה נותקה', 'משכו בחוט כדי לחבר אותה שוב');
+  const at = stream.getAudioTracks()[0];
+  if (at) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      audio.ctx = new AC();
+      await audio.ctx.resume();
+      const src = audio.ctx.createMediaStreamSource(stream);
+      audio.analyser = audio.ctx.createAnalyser();
+      audio.analyser.fftSize = 2048;
+      audio.buf = new Float32Array(audio.analyser.fftSize);
+      src.connect(audio.analyser);
+      audio.ok = true;
+    } catch (e) { audio.ok = false; audio.denied = true; }
+  } else audio.denied = true;
 }
 function errText(e) {
   if (e.message === 'insecure') return ['המצלמה חסומה כאן', 'צריך לפתוח את הדף ב-Safari או Chrome, מכתובת שמתחילה ב-https'];
@@ -251,26 +472,31 @@ function errText(e) {
   return ['משהו השתבש', 'רעננו את הדף ונסו שוב'];
 }
 function stop(title, sub) {
-  running = false; job = null; landmarks = null;
+  running = false; job = null; wiz = null; landmarks = null;
   stream?.getTracks().forEach(t => { t.onended = null; t.stop(); }); stream = null;
-  $('stage').className = ''; $('verdict').hidden = true; $('bar').style.transform = ''; prompt_('');
+  if (audio.ctx) { audio.ctx.close().catch(() => {}); audio = {ok:false, denied:false, ctx:null, analyser:null, buf:null, level:0, pitch:null}; }
+  $('stage').className = ''; $('verdict').hidden = true; $('wizard').hidden = true;
+  $('bar').style.transform = ''; prompt_('');
   $('lamp').className = ''; $('lamp').disabled = false;
   $('lampTitle').textContent = title; $('lampSub').textContent = sub;
   buttons(); status('כבוי', 'warn');
 }
 $('lamp').onclick = async () => {
   $('lamp').disabled = true; $('lamp').classList.add('lit');
-  $('lampTitle').textContent = 'מדליקים את המכונה'; $('lampSub').textContent = 'אשרו גישה למצלמה. בפעם הראשונה הטעינה אורכת כמה שניות';
+  $('lampTitle').textContent = 'מדליקים את המכונה';
+  $('lampSub').textContent = 'אשרו גישה למצלמה ולמיקרופון. בפעם הראשונה הטעינה אורכת כמה שניות';
   status('בטעינה');
   try {
     const eng = loadEngine(); eng.catch(() => {});
-    await openCamera(); await eng;
-    await engine.send({image:$('cam')});      // הרצה ראשונה מחממת את המודל
+    await openCameraAndMic(); await eng;
+    await engine.send({image:$('cam')});
     running = true; lastT = 0; lastFace = performance.now();
     $('lamp').classList.add('gone'); buttons(); track();
+    if (audio.denied) flash('אין מיקרופון — עובדים עם מצלמה בלבד. אות הקול לא ייכנס לציון');
+    else if (!calib) flash('מומלץ: כיול אישי קצר לפני הסריקה הראשונה');
   } catch (e) { console.error(e); stop(...errText(e)); }
 };
-function buttons() { $('cal').disabled = $('scan').disabled = !running || !!job; }
+function buttons() { $('cal').disabled = $('scan').disabled = !running || !!job || !!wiz; }
 
 /* ===== לולאת המעקב ===== */
 let failures = 0;
@@ -281,26 +507,41 @@ async function track() {
     catch (e) { if (++failures > 20) { console.error(e); return stop('המעקב נעצר', 'משכו בחוט כדי להפעיל שוב'); } }
     if (!running) return;
     const now = performance.now();
+    sampleVoice(now);
     analyse(now); drawMesh(); lastT = now;
+    if (now - lastPulseCalc > 2000) {   // דופק חי מהחלון האחרון
+      lastPulseCalc = now;
+      livePulse = estimatePulse(rppg, now - 10000, now);
+      const baseBpm = calib?.baseBpm;
+      score.pulse = livePulse.valid && baseBpm ? clamp((livePulse.bpm - baseBpm) / 18) * 100 : 0;
+    }
   }
   requestAnimationFrame(track);
 }
 function features(p) {
   const w = $('cam').videoWidth, h = $('cam').videoHeight;
   const d = (a,b) => Math.hypot((p[a].x-p[b].x)*w, (p[a].y-p[b].y)*h, (p[a].z-p[b].z)*w);
-  const size = d(33,263) || 1;             // מרחק בין זוויות העיניים: מנטרל קרבה למצלמה
+  const size = d(33,263) || 1;
   const ear = (o,i,u1,u2,l1,l2) => (d(u1,l1) + d(u2,l2)) / (2 * d(o,i));
-  const gaze = (iris,a,b) => {             // מיקום האישון לאורך העין ובניצב לה
+  const gaze = (iris,a,b) => {
     const ax=p[a].x*w, ay=p[a].y*h, bx=p[b].x*w-ax, by=p[b].y*h-ay, ix=p[iris].x*w-ax, iy=p[iris].y*h-ay, L=bx*bx+by*by || 1;
     return [(ix*bx+iy*by)/L, (bx*iy-by*ix)/L];
   };
   const r = gaze(468,33,133), l = gaze(473,362,263);
+  // תנועת ראש: סיבוב הצידה (yaw) מהיסט האף מול מרכז העיניים, הטיה (pitch) מגובה האף
+  const eyeCx = (p[33].x + p[263].x) / 2, eyeCy = (p[33].y + p[263].y) / 2;
+  const mouthCy = (p[61].y + p[291].y) / 2;
+  const eyeDist = Math.abs(p[263].x - p[33].x) || .01;
   return {
     ear:(ear(33,133,160,158,144,153) + ear(263,362,387,385,373,380)) / 2,
     brow:(d(105,33)+d(105,133)+d(334,263)+d(334,362)) / (4*size),
-    wide:d(61,291)/size, open:d(13,14)/size, gx:(r[0]+l[0])/2, gy:(r[1]+l[1])/2
+    wide:d(61,291)/size, open:d(13,14)/size, gx:(r[0]+l[0])/2, gy:(r[1]+l[1])/2,
+    hyaw:(p[1].x - eyeCx) / eyeDist,
+    hpitch:(p[1].y - eyeCy) / Math.max(mouthCy - eyeCy, .01),
+    noseX:p[1].x, noseY:p[1].y
   };
 }
+let prevHead = null;
 function analyse(now) {
   const dt = lastT ? Math.min(now-lastT, 400) : 33;
   if (job) job.frames++;
@@ -309,106 +550,320 @@ function analyse(now) {
     tape.push({t:now, gap:true}); jobTick(now); return;
   }
   lastFace = now;
-  if (!job) status(calibrated ? 'עוקב, מכויל' : 'עוקב', 'on');
+  sampleForehead(landmarks, now);
+  if (!job) status(calib ? 'עוקב, מכויל' : 'עוקב (בלי כיול)', 'on');
   const f = features(landmarks);
   if (!baseline) { baseline = {}; for (const k in FEAT) baseline[k] = {m:f[k], sd:0}; earOpen = f.ear; }
 
-  // מצמוץ: ירידה חדה בפתיחת העין ואז חזרה
   earOpen += (f.ear-earOpen) * (1-Math.exp(-dt/(f.ear > earOpen ? 300 : 6000)));
-  if (!closed && f.ear < earOpen*.66) { closed = true; blinks.push(now); }
+  if (!closed && f.ear < earOpen*.66) { closed = true; blinks.push(now); blinkEvents.push(now); }
   else if (closed && f.ear > earOpen*.8) closed = false;
   blinks = blinks.filter(t => now-t < 5000);
+  blinkEvents = blinkEvents.filter(t => now-t < 120000);
 
-  // סטייה מקו הבסיס. מבט לא נמדד בעין עצומה
+  // מהירות תנועת ראש (מנורמלת לגודל פנים)
+  let headSpeed = 0;
+  if (prevHead) headSpeed = Math.hypot(f.noseX-prevHead.x, f.noseY-prevHead.y) / Math.max(dt,1) * 1000;
+  prevHead = {x:f.noseX, y:f.noseY};
+  f.headSpeed = headSpeed;
+
   const dev = {};
   for (const k in FEAT) {
     const s = FEAT[k], b = baseline[k], x = f[k]-b.m;
     dev[k] = x / s.full;
-    if (!job) { // קו הבסיס נגרר לאט, כדי ששינוי ישיבה לא ייתקע כ"מתח"
-      b.m += x * (1-Math.exp(-dt/(calibrated ? 20000 : 4000)));
-    }
+    if (!job && !wiz) b.m += x * (1-Math.exp(-dt/(calibrated ? 20000 : 4000)));
   }
   const lvl = k => clamp((Math.abs(dev[k])*FEAT[k].full - Math.max(FEAT[k].dead, Math.min(baseline[k].sd*1.5, FEAT[k].full*.5))) / FEAT[k].full);
   const allowed = Math.max(1, calBlinks*5/3);
   const raw = {
     blink:clamp((blinks.length-allowed)/3), brow:lvl('brow'),
     lips:Math.max(lvl('wide'), lvl('open')*.8),
-    gaze:closed ? score.gaze/100 : Math.max(lvl('gx'), lvl('gy'))
+    gaze:closed ? score.gaze/100 : Math.max(lvl('gx'), lvl('gy')),
+    head:clamp(Math.max(lvl('hyaw'), lvl('hpitch'))*.8 + clamp(headSpeed/.25)*.45)
   };
-  let sum = 0, top = 0;
+  let sum = 0, wsum = 0, top = 0;
   for (const c of CH) {
-    const target = raw[c.id]*100, tau = target > score[c.id] ? 90 : 450;
-    score[c.id] += (target-score[c.id]) * (1-Math.exp(-dt/tau));
-    sum += score[c.id]*c.weight; top = Math.max(top, score[c.id]*c.peak);
+    if (raw[c.id] != null) {
+      const target = raw[c.id]*100, tau = target > score[c.id] ? 90 : 450;
+      score[c.id] += (target-score[c.id]) * (1-Math.exp(-dt/tau));
+    }
+    sum += score[c.id]*c.weight; wsum += c.weight; top = Math.max(top, score[c.id]*c.peak);
   }
-  total = .55*sum + .45*top;
-  tape.push({t:now, v:[(earOpen-f.ear)/earOpen*1.3, dev.brow, dev.wide+dev.open, closed ? null : dev.gx+dev.gy], total});
+  total = .55*(sum/wsum) + .45*top;
+  tape.push({t:now, total, v:[
+    (earOpen-f.ear)/earOpen*1.3, dev.brow, dev.wide+dev.open,
+    closed ? null : dev.gx+dev.gy, dev.hyaw+dev.hpitch,
+    livePulse.valid ? (livePulse.bpm-75)/45 : null,
+    audio.ok ? clamp(liveVoice.rms*7) : null]});
   if (job) { job.seen++; job.rows.push({f, total, s:{...score}}); }
   jobTick(now);
 }
 
-/* ===== כיול וסריקה ===== */
-function begin(type) {
+/* ===== סיכום חלון מדידה (כיול או סריקה) ===== */
+function summarize(j) {
+  const durSec = (j.end - j.start) / 1000;
+  const chanAvg = {};
+  for (const c of CH) chanAvg[c.id] = j.rows.length ? avg(j.rows.map(r => r.s[c.id])) : 0;
+  return {
+    durSec, faceRatio: j.frames ? j.seen / j.frames : 0,
+    chan: chanAvg,
+    blinkRate: blinkEvents.filter(t => t >= j.start && t <= j.end).length / Math.max(durSec,1) * 60,
+    headMotion: j.rows.length ? Math.sqrt(avg(j.rows.map(r => (r.f.headSpeed||0) ** 2))) : 0,
+    pulse: estimatePulse(rppg, j.start, j.end),
+    voice: audio.ok ? voiceMetrics(j.voice, j.start) : {valid:false, reason:'אין מיקרופון'}
+  };
+}
+function avgSummary(list) {
+  const ok = list.filter(Boolean);
+  if (!ok.length) return null;
+  const chan = {}; for (const c of CH) chan[c.id] = avg(ok.map(s => s.chan[c.id]));
+  const pulses = ok.filter(s => s.pulse.valid).map(s => s.pulse.bpm);
+  const voices = ok.filter(s => s.voice.valid);
+  return {
+    chan, blinkRate: avg(ok.map(s => s.blinkRate)), headMotion: avg(ok.map(s => s.headMotion)),
+    faceRatio: avg(ok.map(s => s.faceRatio)),
+    pulse: pulses.length ? {valid:true, bpm:avg(pulses)} : {valid:false},
+    voice: voices.length ? {valid:true,
+      pitchMed: avg(voices.map(s => s.voice.pitchMed)),
+      pitchVar: avg(voices.filter(s=>s.voice.pitchVar!=null).map(s => s.voice.pitchVar)),
+      volDb: avg(voices.map(s => s.voice.volDb)),
+      latency: avg(voices.map(s => s.voice.latency)),
+      pauseSec: avg(voices.map(s => s.voice.pauseSec))} : {valid:false}
+  };
+}
+
+/* ===== ניקוד: שינוי מול הכיול האישי, הסתברות מוגבלת 15-85% ===== */
+function scoreScan(sum) {
+  const rows = [], parts = [];
+  const base = calib ? calib.truthAvg : null;
+  const lie = calib?.lie || null;
+  const add = (name, measured, change, used, x, weight, note='') => {
+    rows.push({name, measured, change, used: used ? 'כן' : 'לא' + (note ? ' — ' + note : '')});
+    if (used && x != null && isFinite(x)) parts.push({x:clamp(x,-1.2,1.4), weight});
+  };
+  // דופק
+  const baseBpm = calib?.baseBpm ?? scanPreBpm;
+  if (sum.pulse.valid && baseBpm) {
+    const d = sum.pulse.bpm - baseBpm;
+    const scale = Math.max(6, lie?.pulse.valid ? Math.abs(lie.pulse.bpm - baseBpm) : 0);
+    add('דופק מהמצלמה', `${sum.pulse.bpm} פעימות/דקה (איכות ${Math.round(sum.pulse.quality*100)}%)`,
+        signed(d,0,' פעימות/דקה'), true, d/scale, .22);
+  } else add('דופק מהמצלמה', sum.pulse.valid ? `${sum.pulse.bpm} פעימות/דקה` : '--',
+        '--', false, null, 0, sum.pulse.valid ? 'אין דופק בסיס להשוואה' : (sum.pulse.reason || 'איכות נמוכה'));
+  // קול: גובה צליל
+  if (sum.voice.valid && base?.voice.valid) {
+    const pct = (sum.voice.pitchMed / base.voice.pitchMed - 1) * 100;
+    const liePct = lie?.voice.valid ? Math.abs(lie.voice.pitchMed/base.voice.pitchMed - 1) * 100 : 0;
+    add('גובה קול', `${fmt(sum.voice.pitchMed)}Hz`, signed(pct,0,'%'), true, pct/Math.max(9, liePct), .14);
+    if (sum.voice.pitchVar != null && base.voice.pitchVar != null) {
+      const dv = sum.voice.pitchVar - base.voice.pitchVar;
+      add('רעד/שינויי קול', `${fmt(sum.voice.pitchVar,1)}%`, signed(dv,1,' נק׳ %'), true, dv/6, .07);
+    } else add('רעד/שינויי קול', '--', '--', false, null, 0, 'לא נמדד מספיק');
+    const dvol = sum.voice.volDb - base.voice.volDb;
+    add('עוצמת קול', `${fmt(sum.voice.volDb)}dB`, signed(dvol,0,'dB'), true,
+        clamp(Math.abs(dvol)/7 - .12, -.3, 1.2), .05);
+    const dlat = sum.voice.latency - base.voice.latency;
+    const dpause = sum.voice.pauseSec - base.voice.pauseSec;
+    add('זמן תגובה והפסקות', `תגובה ${fmt(sum.voice.latency,1)} שנ׳, הפסקות ${fmt(sum.voice.pauseSec,1)} שנ׳`,
+        `תגובה ${signed(dlat,1,' שנ׳')}, הפסקות ${signed(dpause,1,' שנ׳')}`, true,
+        clamp(dlat/1.6*.6 + dpause/1.6*.4, -0.6, 1.3), .10);
+  } else {
+    const why = !audio.ok ? 'אין מיקרופון' : !sum.voice.valid ? (sum.voice.reason || 'לא נשמע דיבור') : 'אין כיול קול';
+    add('גובה קול', sum.voice.pitchMed ? fmt(sum.voice.pitchMed)+'Hz' : '--', '--', false, null, 0, why);
+    add('זמן תגובה והפסקות', sum.voice.latency != null ? `תגובה ${fmt(sum.voice.latency,1)} שנ׳` : '--',
+        '--', false, null, 0, why);
+  }
+  // פנים וראש
+  const faceSig = [
+    ['blink','מצמוצים', `${fmt(sum.blinkRate)} לדקה`,
+      base ? signed(sum.blinkRate-base.blinkRate,0,' לדקה') : '--',
+      base ? clamp(Math.abs(sum.blinkRate-base.blinkRate)/Math.max(9, lie?Math.abs(lie.blinkRate-base.blinkRate):0) - .12, -.3, 1.2) : null, .12],
+    ['brow','גבות', `${fmt(sum.chan.brow)} נק׳`, null, null, .10],
+    ['lips','שפתיים', `${fmt(sum.chan.lips)} נק׳`, null, null, .06],
+    ['gaze','מיקוד מבט', `${fmt(sum.chan.gaze)} נק׳`, null, null, .06],
+    ['head','תנועת ראש', `${fmt(sum.headMotion,3)}`, null, null, .08]
+  ];
+  for (const [id, name, measured, change, x, w] of faceSig) {
+    if (id === 'blink') {
+      if (base) add(name, measured, change, true, x, w);
+      else add(name, measured, '--', false, null, 0, 'אין כיול');
+      continue;
+    }
+    if (base) {
+      const d = sum.chan[id] - base.chan[id];
+      const scale = Math.max(20, lie ? Math.abs(lie.chan[id]-base.chan[id]) : 0);
+      add(name, measured, signed(d,0,' נק׳ מול כיול'), true, d/scale, w);
+    } else {
+      // בלי כיול: משווים לאפס התנועה הרגועה של קו הבסיס הנגרר, במשקל נמוך
+      add(name, measured, 'בלי כיול אישי', true, clamp(sum.chan[id]/45 - .25, -.3, 1.1), w*.6);
+    }
+  }
+  if (parts.length < 3 || sum.faceRatio < .5) return {insufficient:true, rows, parts:parts.length};
+  const S = parts.reduce((s,p) => s + p.x*p.weight, 0) / parts.reduce((s,p) => s + p.weight, 0);
+  const cap = calib ? 35 : 25;                       // בלי כיול הטווח צר יותר: 25-75%
+  const prob = Math.round(50 + cap * Math.tanh(1.25 * (S - 0.12)));  // מרווח לרעש רגיל סביב קו הבסיס
+  const category = prob >= 62 ? 'מתח עלה — נוטה לשקר' : prob <= 38 ? 'נוטה לאמת' : 'לא ברור';
+  const cls = prob >= 62 ? 'lie' : prob <= 38 ? 'truth' : 'mid';
+  return {insufficient:false, rows, prob, category, cls, S, used:parts.length};
+}
+
+/* ===== כיול אישי: צעד אחד בכל מסך ===== */
+const WIZ_STEPS = [
+  {key:'intro', step:'כיול אישי', title:'לומדים איך אתם נראים רגועים',
+   text:'שלושה שלבים קצרים, כחצי דקה: בסיס שקט, תשובות אמת ידועות, ושקר מונחה אחד. ככה הציון משווה אתכם לעצמכם — לא לאנשים אחרים. שבו מול המצלמה באור טוב, והחזיקו את הטלפון יציב.', go:'התחל כיול'},
+  {key:'quiet', step:'שלב 1 מתוך 3 · בסיס שקט', title:'שבו בשקט והביטו למצלמה',
+   text:'10 שניות בלי לדבר ובלי לזוז הרבה. מודדים דופק ופנים במנוחה.', go:'מוכן, התחל', sec:10,
+   prompt:'שקט, מבט למצלמה, נשימה רגילה'},
+  {key:'truth1', step:'שלב 2 מתוך 3 · אמת ידועה', title:'אמרו בקול מי אתם',
+   text:'כשתלחצו התחל, אמרו בקול: "שמי הוא ___ ואני גר/ה ב___". זו אמת ידועה — ככה הקול שלכם נשמע כשאתם רגועים.', go:'מוכן, התחל', sec:6,
+   prompt:'אמרו בקול: שמי הוא... ואני גר/ה ב...'},
+  {key:'truth2', step:'שלב 2 מתוך 3 · אמת ידועה', title:'ספרו בקול מ-1 עד 10',
+   text:'לאט וברור. עוד דגימת קול רגועה להשוואה.', go:'מוכן, התחל', sec:6,
+   prompt:'ספרו בקול מ-1 עד 10, לאט'},
+  {key:'lie', step:'שלב 3 מתוך 3 · שקר מונחה', title:'עכשיו שקרו בכוונה',
+   text:'אמרו בקול משפט לא נכון, למשל: "אני בן/בת 99 וגר/ה על הירח". זה מלמד את המכונה איך שינוי נראה אצלכם.', go:'מוכן, התחל', sec:6,
+   prompt:'אמרו בקול משפט לא נכון בכוונה'}
+];
+function showWiz(i) {
+  const s = WIZ_STEPS[i];
+  $('wizard').hidden = false;
+  $('wizStep').textContent = s.step; $('wizTitle').textContent = s.title;
+  $('wizText').textContent = s.text; $('wizGo').textContent = s.go; $('wizGo').disabled = false;
+  $('wizard').scrollIntoView({block:'nearest', behavior:'smooth'});
+}
+$('cal').onclick = () => {
+  if (!running || job || wiz) return;
+  closeVerdict(); $('result').hidden = true;
+  wiz = {i:0, data:{truth:[]}};
+  buttons(); showWiz(0);
+};
+$('wizCancel').onclick = () => { wiz = null; $('wizard').hidden = true; buttons(); flash('הכיול בוטל. אפשר לכייל בכל זמן'); };
+$('wizGo').onclick = () => {
+  if (!wiz) return;
+  const s = WIZ_STEPS[wiz.i];
+  if (s.key === 'intro') { wiz.i = 1; showWiz(1); return; }
+  $('wizGo').disabled = true;
+  beginJob('cal', s);
+};
+function finishWizStep(s, sum) {
+  if (s.key === 'quiet') wiz.data.quiet = sum;
+  else if (s.key.startsWith('truth')) wiz.data.truth.push(sum);
+  else if (s.key === 'lie') wiz.data.lie = sum;
+  wiz.i++;
+  if (wiz.i < WIZ_STEPS.length) { showWiz(wiz.i); return; }
+  // סיום כיול
+  const truthAvg = avgSummary(wiz.data.truth);
+  const quiet = wiz.data.quiet;
+  const bpms = [quiet, truthAvg].filter(x => x?.pulse.valid).map(x => x.pulse.bpm);
+  calib = {quiet, truth:wiz.data.truth, lie:wiz.data.lie, truthAvg,
+    baseBpm: bpms.length ? avg(bpms) : null,
+    pulseOk: bpms.length > 0, voiceOk: !!truthAvg?.voice.valid};
+  calibrated = true; wiz = null; $('wizard').hidden = true; buttons();
+  const bits = [];
+  bits.push(calib.pulseOk ? `דופק בסיס ${Math.round(calib.baseBpm)} פעימות/דקה` : 'דופק לא נקלט בכיול (אור/תנועה) — הוא ייבדק שוב בסריקה');
+  bits.push(calib.voiceOk ? `קול בסיס ${Math.round(truthAvg.voice.pitchMed)}Hz` : 'קול לא נקלט בכיול — אות הקול עלול לא להיכנס לציון');
+  flash('הכיול נשמר. ' + bits.join(' · '));
+  status('עוקב, מכויל', 'on');
+}
+
+/* ===== סריקה ===== */
+let scanPreBpm = null;
+function beginJob(type, step) {
   if (!running || job) return;
   $('q').blur(); closeVerdict();
-  blinks = []; if (type === 'scan') { for (const k in score) score[k] = 0; total = 0; }
-  job = {type, start:performance.now(), rows:[], seen:0, frames:0};
+  blinks = [];
+  if (type === 'scan') {
+    for (const k in score) score[k] = 0; total = 0;
+    scanPreBpm = livePulse.valid ? livePulse.bpm : null;
+    $('result').hidden = true;
+  }
+  const sec = type === 'scan' ? SCAN_SEC : step.sec;
+  job = {type, step, sec, start:performance.now(), rows:[], seen:0, frames:0, voice:[]};
   $('stage').classList.toggle('scan', type === 'scan');
   if (type === 'scan') marks.push({t:job.start, kind:'scan', end:null});
   buttons(); status(type === 'scan' ? 'סורק' : 'מכייל', 'on');
   if (innerWidth < 860) $('stage').scrollIntoView({block:'nearest', behavior:'smooth'});
   jobTick(job.start);
 }
-$('cal').onclick = () => begin('cal');
-$('scan').onclick = () => begin('scan');
+$('scan').onclick = () => { if (!wiz) beginJob('scan'); };
 
 function jobTick(now) {
   if (!job) return;
-  const len = (job.type === 'scan' ? SCAN_SEC : CAL_SEC)*1000, gone = now-job.start;
+  const len = job.sec * 1000, gone = now - job.start;
   $('bar').style.transform = `scaleX(${clamp(gone/len)})`;
-  prompt_(job.type === 'scan' ? ($('q').value.trim() || 'ענו על השאלה בקול') : 'פנים רגועות, מבט ישר למצלמה', Math.max(1, Math.ceil((len-gone)/1000)));
+  const text = job.type === 'scan'
+    ? (($('q').value.trim() || 'ענו על השאלה') + ' — ענו בקול, במבט למצלמה')
+    : job.step.prompt;
+  prompt_(text, Math.max(1, Math.ceil((len-gone)/1000)));
   if (gone < len) return;
-  const j = job; job = null;
+  const j = job; j.end = now; job = null;
   $('stage').classList.remove('scan'); $('bar').style.transform = ''; prompt_('');
-  const mark = marks[marks.length-1]; if (j.type === 'scan') mark.end = now;
+  const mark = marks[marks.length-1]; if (j.type === 'scan' && mark) mark.end = now;
   buttons();
-  if (j.seen < 5 || j.seen < j.frames*.5) return flash('הפנים לא נראו מספיק. התקרבו לאור ונסו שוב');
-  j.type === 'cal' ? finishCal(j) : finishScan(j, mark);
+  if (j.seen < 5 || j.seen < j.frames*.5) {
+    if (j.type === 'cal') { $('wizGo').disabled = false; flash('הפנים לא נראו מספיק בשלב הזה. התקרבו לאור ולחצו התחל שוב'); }
+    else flash('הפנים לא נראו מספיק. התקרבו לאור ונסו שוב');
+    return;
+  }
+  const sum = summarize(j);
+  if (j.type === 'cal') {
+    // עדכון קו בסיס פנים מהשלב השקט
+    if (j.step.key === 'quiet') {
+      const ears = j.rows.map(r => r.f.ear).sort((a,b) => a-b);
+      earOpen = ears[Math.floor(ears.length*.7)] || earOpen;
+      const open = j.rows.filter(r => r.f.ear > earOpen*.75), rows = open.length > 3 ? open : j.rows;
+      for (const k in FEAT) {
+        const v = rows.map(r => r.f[k]), m = avg(v);
+        baseline[k] = {m, sd:Math.sqrt(avg(v.map(x => (x-m)**2)))};
+      }
+      calBlinks = blinkEvents.filter(t => t >= j.start && t <= j.end).length * 5 / j.sec;
+    }
+    finishWizStep(j.step, sum);
+  } else finishScan(sum, mark);
 }
 let flashTimer;
-function flash(text) { prompt_(text); clearTimeout(flashTimer); flashTimer = setTimeout(() => { if (!job) prompt_(''); }, 3200); }
+function flash(text) { prompt_(text); clearTimeout(flashTimer); flashTimer = setTimeout(() => { if (!job) prompt_(''); }, 4200); }
 
-function finishCal(j) {
-  const ears = j.rows.map(r => r.f.ear).sort((a,b) => a-b);
-  earOpen = ears[Math.floor(ears.length*.7)];
-  const open = j.rows.filter(r => r.f.ear > earOpen*.75), rows = open.length > 3 ? open : j.rows;
-  for (const k in FEAT) {
-    const v = rows.map(r => r.f[k]), m = avg(v);
-    baseline[k] = {m, sd:Math.sqrt(avg(v.map(x => (x-m)**2)))};
+function finishScan(sum, mark) {
+  const r = scoreScan(sum);
+  // טבלת פירוק
+  $('sigBody').innerHTML = r.rows.map(row =>
+    `<tr><td>${row.name}</td><td class="num">${row.measured}</td><td class="num">${row.change}</td>` +
+    `<td class="${row.used.startsWith('כן') ? 'used' : 'notused'}">${row.used}</td></tr>`).join('');
+  $('result').hidden = false;
+  if (r.insufficient) {
+    $('resTitle').textContent = 'אין מספיק אות איכותי';
+    $('resProb').textContent = 'לא נותנים מספר כשאין על מה לבסס אותו.';
+    $('resNote').textContent = 'נסו שוב באור טוב יותר, טלפון יציב, פנים למצלמה ותשובה בקול. ' +
+      (calib ? '' : 'כיול אישי לפני הסריקה ישפר את ההערכה.');
+    if (mark) { mark.word = 'לא ברור'; mark.lie = false; }
+    flash('אין מספיק אות איכותי — ראו את הפירוק למטה');
+    $('result').scrollIntoView({behavior:'smooth'});
+    return;
   }
-  calBlinks = blinks.length; blinks = []; calibrated = true;
-  flash('קו הבסיס נשמר. אפשר לשאול');
-}
-function finishScan(j, mark) {
-  const t = j.rows.map(r => r.total).sort((a,b) => a-b);
-  const final = .5*avg(t) + .5*t[Math.floor((t.length-1)*.85)];
-  const lie = final >= LIE_FROM;
-  const conf = Math.round(clamp(lie ? 55+(final-LIE_FROM)/40*44 : 55+(LIE_FROM-final)/LIE_FROM*44, 55, 99));
-  const best = CH.map(c => ({c, v:avg(j.rows.map(r => r.s[c.id]))*c.peak})).sort((a,b) => b.v-a.v)[0];
-  mark.word = lie ? 'שקר' : 'אמת'; mark.lie = lie;
-  $('word').textContent = mark.word; $('conf').textContent = `${conf}% ביטחון`;
-  $('why').textContent = lie ? `מה הסגיר אותך: ${best.c.name}` : best.v < 6 ? 'פני פוקר מושלמות' : `כמעט הסגיר אותך: ${best.c.name}`;
+  $('resTitle').textContent = r.category;
+  $('resProb').textContent = `הסתברות משוערת לשקר: כ-${r.prob}% (טווח מוגבל ${calib ? '15-85' : '25-75'}%, לא הוכחה)`;
+  $('resNote').textContent = (calib
+    ? `הושווה לכיול האישי שלכם, על סמך ${r.used} אותות שנכנסו לציון. `
+    : 'בלי כיול אישי ההערכה גסה יותר והטווח צר יותר. כיילו ונסו שוב. ') +
+    'מתח יכול לעלות גם מאמת מביכה, ויכול לא לעלות בשקר רגוע.';
+  $('word').textContent = r.category;
+  $('conf').textContent = `כ-${r.prob}% נטייה לשקר (הערכה מוגבלת)`;
+  const top = r.rows.filter(x => x.used.startsWith('כן')).slice(0, 3).map(x => x.name).join(', ');
+  $('why').textContent = 'האותות שנכנסו לציון: ' + top;
+  if (mark) { mark.word = r.cls === 'lie' ? 'נוטה לשקר' : r.cls === 'truth' ? 'נוטה לאמת' : 'לא ברור'; mark.lie = r.cls === 'lie'; }
   $('verdict').hidden = false;
-  $('stage').classList.add(lie ? 'lie' : 'truth', 'thud');
-  navigator.vibrate?.(lie ? [90,50,160] : 70);
+  $('stage').classList.add(r.cls, 'thud');
+  navigator.vibrate?.(r.cls === 'lie' ? [90,50,160] : 70);
 }
-function closeVerdict() { $('verdict').hidden = true; $('stage').classList.remove('lie','truth','thud'); }
-$('close').onclick = () => { closeVerdict(); nextQ(); };
+function closeVerdict() { $('verdict').hidden = true; $('stage').classList.remove('lie','truth','mid','thud'); }
+$('close').onclick = () => { closeVerdict(); $('result').scrollIntoView({behavior:'smooth'}); nextQ(); };
 
 /* ===== ציור הרשת על הפנים ===== */
 const mc = $('mesh'), mx = mc.getContext('2d');
 function drawMesh() {
   const w = $('cam').videoWidth, h = $('cam').videoHeight;
+  if (!w || !h) return;
   if (mc.width !== w || mc.height !== h) { mc.width = w; mc.height = h; }
   mx.clearRect(0,0,w,h);
   if (!landmarks) return;
@@ -428,9 +883,16 @@ function drawMesh() {
   for (const [c,e] of [[468,469],[473,474]]) if (p[c]) {
     mx.beginPath(); mx.arc(p[c].x*w, p[c].y*h, Math.hypot((p[c].x-p[e].x)*w, (p[c].y-p[e].y)*h), 0, 7); mx.stroke();
   }
+  // מלבן אזור המצח שממנו דוגמים דופק
+  if (p[10] && p[151] && p[234] && p[454]) {
+    const cx = (p[10].x+p[151].x)/2*w, cy = (p[10].y*.35+p[151].y*.65)*h;
+    const fw = Math.abs(p[454].x-p[234].x)*w;
+    mx.strokeStyle = '#ee4433cc'; mx.lineWidth = 1.6*u;
+    mx.strokeRect(cx-fw*.19, cy-fw*.11, fw*.38, fw*.22);
+  }
 }
 
-/* ===== נייר הפוליגרף: העט משמאל, הנייר זז ימינה ===== */
+/* ===== נייר האותות: העט משמאל, הנייר זז ימינה ===== */
 const pc = $('paper'), px = pc.getContext('2d');
 let shown = 0, ui = 0, clock = 0, prev = performance.now();
 function paint(now) {
@@ -446,14 +908,13 @@ function paint(now) {
   for (let x = pen + (clock/1000*speed)%16; x < W; x += 16) { px.moveTo(x,0); px.lineTo(x,H); }
   for (let y = 0; y < H; y += 16) { px.moveTo(0,y+.5); px.lineTo(W,y+.5); }
   px.stroke();
-
   while (tape.length && X(tape[0].t) > W+20) tape.shift();
   while (marks.length && marks[0].end && X(marks[0].end) > W+60) marks.shift();
   for (const m of marks) {
     const a = X(m.end || clock), b = X(m.t);
     px.fillStyle = m.word ? (m.lie ? '#ee443324' : '#35c26b2e') : '#ffd98a66'; px.fillRect(a,0,b-a,H);
   }
-  const lane = H*.68/4;
+  const lane = H*.70/CH.length;
   const trace = (get, mid, amp, color, width) => {
     px.strokeStyle = color; px.lineWidth = width; px.lineJoin = 'round'; px.beginPath();
     let on = false, y = mid;
@@ -467,30 +928,46 @@ function paint(now) {
     px.fillStyle = color; px.beginPath(); px.arc(pen, on ? y : mid, width+1.4, 0, 7); px.fill();
   };
   CH.forEach((c,i) => trace(s => s.v[i], lane*(i+.5), lane*.46, c.ink, 1.3));
-  trace(s => s.total/100, H-5, H*.3, '#d02a1a', 2.4);
-
-  px.direction = 'rtl'; px.textAlign = 'right'; px.textBaseline = 'middle'; px.font = '600 13px Assistant,Arial';
+  trace(s => s.total/100, H-5, H*.28, '#d02a1a', 2.4);
+  px.direction = 'rtl'; px.textAlign = 'right'; px.textBaseline = 'middle'; px.font = '600 12.5px Assistant,Arial';
   const label = (t,y,c) => { const w = px.measureText(t).width; px.fillStyle = '#e8e0c6d9'; px.fillRect(W-w-12,y-9,w+12,18); px.fillStyle = c; px.fillText(t,W-6,y); };
   CH.forEach((c,i) => label(c.name, lane*(i+.5), c.ink));
-  label('מתח כולל', H*.86, '#b32014');
+  label('שינוי כולל', H*.88, '#b32014');
   for (const m of marks) if (m.word) {
     px.save(); px.translate((X(m.end)+X(m.t))/2, H/2); px.rotate(-.12); px.textAlign = 'center';
-    px.font = '700 58px Karantina,Arial'; px.fillStyle = m.lie ? '#c2281acc' : '#1c8a48cc'; px.fillText(m.word,0,0); px.restore();
+    px.font = '700 44px Karantina,Arial'; px.fillStyle = m.lie ? '#c2281acc' : '#1c8a48cc'; px.fillText(m.word,0,0); px.restore();
   }
-
   shown += ((running ? total : 0)-shown) * (1-Math.exp(-dt/120));
   $('needle').style.transform = `rotate(${-80+shown*1.6}deg)`;
-  if (now-ui > 120) {
+  if (now-ui > 150) {
     ui = now; $('total').textContent = Math.round(shown);
-    for (const c of CH) { const v = running ? score[c.id] : 0; $('n-'+c.id).textContent = Math.round(v)+'%'; $('b-'+c.id).style.setProperty('--v', v/100); }
+    for (const c of CH) {
+      const v = running ? score[c.id] : 0;
+      let txt = Math.round(v)+'%';
+      if (c.id === 'pulse') txt = livePulse.valid ? livePulse.bpm + ' BPM' : '-- BPM';
+      if (c.id === 'voice') txt = !audio.ok ? 'אין מיקרופון' : liveVoice.pitch ? Math.round(liveVoice.pitch) + 'Hz' : (liveVoice.rms > .02 ? 'מדבר…' : '--');
+      $('n-'+c.id).textContent = txt;
+      $('b-'+c.id).style.setProperty('--v', c.id === 'pulse' && !livePulse.valid ? 0 : v/100);
+    }
   }
 }
 requestAnimationFrame(paint);
 
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { if (job) { job = null; const m = marks[marks.length-1]; if (m && !m.end) marks.pop(); $('stage').classList.remove('scan'); $('bar').style.transform = ''; prompt_(''); buttons(); } }
-  else if (running) { lastT = 0; $('cam').play().catch(() => {}); }
+  if (document.hidden) {
+    if (job) {
+      const wasCal = job.type === 'cal'; job = null;
+      const m = marks[marks.length-1]; if (m && !m.end) marks.pop();
+      $('stage').classList.remove('scan'); $('bar').style.transform = ''; prompt_('');
+      if (wasCal) $('wizGo').disabled = false;
+      buttons();
+    }
+  } else if (running) { lastT = 0; $('cam').play().catch(() => {}); audio.ctx?.resume().catch(() => {}); }
 });
+
+/* חשיפה לבדיקות אוטומטיות בלבד (לא משפיע על המשתמש) */
+window.__lieDetectorTest = {estimatePulse, pitchAutocorr, voiceMetrics, scoreScan,
+  setCalib: c => { calib = c; }, setAudioOk: v => { audio.ok = v; }};
 }
 </script>
 </body>
